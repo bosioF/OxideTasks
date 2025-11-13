@@ -14,14 +14,14 @@ fn main() {
                     println!("Errore: {}", e);
                 }
             }
-            2 => println!("Edit Task (non ancora implementato)"),
+            2 => println!("Edit Task (not implemented yet)"),
             3 => {
                 if let Err(e) = show_tasks(dir_path) {
                     println!("Errore {}", e);
                 }
             }
             _ => {
-                println!("Arrivederci");
+                println!("Goodbye");
                 break;  
             }
         }
@@ -89,7 +89,7 @@ fn new_task(dir_path: &Path) -> io::Result<()> {
 
     file.write_all(task_content.as_bytes())?;
 
-    println!("Task '{}' salvato con successo!", task_name);
+    println!("Task '{}' saved successfully!\n", task_name);
     Ok(())
 }
 
@@ -102,7 +102,7 @@ fn show_tasks(dir_path: &Path) -> io::Result<()> {
 
             if path.is_file() {
                 if let Some(name) = path.file_name() {
-                    println!("{}", name.to_string_lossy());
+                    println!("{}", name.to_string_lossy().replace(".txt", ""));
                 }
             }
         }
